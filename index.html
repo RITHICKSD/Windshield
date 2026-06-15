@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiShield | Mobile Windshield Calibration & ADAS Service</title>
+    <meta name="description" content="Professional Mobile Windshield Replacement & Advanced Driver Assistance Systems (ADAS) Calibration. Precision safety services right at your doorstep.">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b132b'/%3E%3Ccircle cx='16' cy='16' r='10' stroke='%2300b4d8' stroke-width='2' fill='none'/%3E%3Ccircle cx='16' cy='16' r='5' stroke='%237209b7' stroke-width='2' fill='none'/%3E%3Cline x1='16' y1='2' x2='16' y2='30' stroke='%2300b4d8' stroke-width='2'/%3E%3Cline x1='2' y1='16' x2='30' y2='16' stroke='%2300b4d8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%23f8fafc'/%3E%3C/svg%3E">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Logo -->
+            <a href="#" class="logo" id="header-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </div>
+                <span class="logo-text">Opti<span class="highlight">Shield</span></span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" id="home-nav-link">
+                            <span data-i18n="nav-home">Home</span> <i class="fa-solid fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#" class="dropdown-item" data-view="home1" data-i18n="nav-home1">Home 1</a></li>
+                            <li><a href="#" class="dropdown-item" data-view="home2" data-i18n="nav-home2">Home 2</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-view="about" data-i18n="nav-about">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-view="services" data-i18n="nav-services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-view="contact" data-i18n="nav-contact">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Action Controls (Theme, LTR/RTL, Hamburger Menu) -->
+            <div class="header-actions">
+                <!-- LTR/RTL Toggle -->
+                <button class="action-btn" id="rtl-toggle" title="Toggle Text Direction (LTR/RTL)">
+                    <span class="toggle-label">LTR</span>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button class="action-btn" id="theme-toggle" title="Toggle Theme (Dark/Light)">
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle-btn" id="mobile-menu-toggle" aria-label="Toggle Navigation">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Sidebar overlay -->
+    <div class="mobile-nav-overlay" id="mobile-overlay"></div>
+    <nav class="mobile-nav" id="mobile-sidebar">
+        <div class="mobile-nav-header">
+            <button class="close-mobile-btn" id="close-mobile-menu"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li>
+                <div class="mobile-dropdown-header">
+                    <span data-i18n="nav-home">Home</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <ul class="mobile-dropdown-sub">
+                    <li><a href="#" class="mobile-nav-link" data-view="home1" data-i18n="nav-home1">Home 1</a></li>
+                    <li><a href="#" class="mobile-nav-link" data-view="home2" data-i18n="nav-home2">Home 2</a></li>
+                </ul>
+            </li>
+            <li><a href="#" class="mobile-nav-link" data-view="about" data-i18n="nav-about">About Us</a></li>
+            <li><a href="#" class="mobile-nav-link" data-view="services" data-i18n="nav-services">Services</a></li>
+            <li><a href="#" class="mobile-nav-link" data-view="contact" data-i18n="nav-contact">Contact</a></li>
+        </ul>
+        <div class="mobile-nav-footer">
+            <button class="action-btn-mobile" id="rtl-toggle-mobile" title="Toggle LTR/RTL">
+                <span class="toggle-label">LTR</span>
+            </button>
+            <button class="action-btn-mobile" id="theme-toggle-mobile" title="Toggle Light/Dark Theme">
+                <i class="fa-solid fa-sun icon-sun"></i>
+                <i class="fa-solid fa-moon icon-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Content Container -->
+    <main class="page-container">
+
+        <!-- ================= HOME 1 VIEW ================= -->
+        <div id="view-home1" class="page-view active">
+            <!-- Section 1: Hero Section -->
+            <section class="hero-section section-animate" style="background-image: linear-gradient(rgba(10, 17, 32, 0.85), rgba(10, 17, 32, 0.9)), url('./w1.jpg');">
+                <div class="container hero-content">
+                    <div class="hero-text">
+                        <span class="badge" data-i18n="h1-badge">Mobile ADAS Calibration Experts</span>
+                        <h1 data-i18n="h1-title">Precision Safety, Delivered <br><span class="gradient-text">To Your Doorstep</span></h1>
+                        <p data-i18n="h1-desc">When your windshield is replaced, your safety cameras must be recalibrated. Our certified mobile technicians bring OEM-grade calibration systems directly to your home or office.</p>
+                        <div class="hero-ctas">
+                            <a href="#" class="btn btn-primary btn-view-trigger" data-target-view="contact" data-i18n="cta-schedule">Schedule Mobile Service</a>
+                            <a href="#" class="btn btn-outline btn-view-trigger" data-target-view="services" data-i18n="cta-learn">Explore ADAS Services</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label" data-i18n="stat-oem">OEM Compliance</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">45m</span>
+                                <span class="stat-label" data-i18n="stat-time">Average Service Time</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">5K+</span>
+                                <span class="stat-label" data-i18n="stat-cars">Vehicles Calibrated</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="glass-card tech-overlay">
+                            <div class="tech-scanner"></div>
+                            <img src="./w2.jpeg" alt="Windshield ADAS Calibration" class="tech-image">
+                            <div class="tech-card-badge">
+                                <i class="fa-solid fa-shield-halved text-primary"></i>
+                                <div>
+                                    <h4 data-i18n="tech-badge-title">Active Calib System</h4>
+                                    <p data-i18n="tech-badge-desc">Precision Radar & Camera Align</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: ADAS Calibration Services -->
+            <section class="services-overview-section py-120 section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="s2-subtitle">Our Specializations</span>
+                        <h2 data-i18n="s2-title">ADAS Systems We Calibrate</h2>
+                        <p class="section-desc" data-i18n="s2-desc">We ensure every smart sensor and camera on your vehicle is aligned within millimeter precision of original factory settings.</p>
+                    </div>
+                    <div class="grid grid-3">
+                        <div class="glass-card hover-glow">
+                            <div class="card-icon"><i class="fa-solid fa-road"></i></div>
+                            <h3 data-i18n="s2-c1-title">Lane Keep Assist (LKA)</h3>
+                            <p data-i18n="s2-c1-desc">Maintains vehicle alignment inside lane markers. Crucial after windshield swap as cameras sit right behind the rearview mirror.</p>
+                        </div>
+                        <div class="glass-card hover-glow">
+                            <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                            <h3 data-i18n="s2-c2-title">Adaptive Cruise Control (ACC)</h3>
+                            <p data-i18n="s2-c2-desc">Maintains safe distance from vehicles ahead. Calibrated using specialized dynamic on-road test setups.</p>
+                        </div>
+                        <div class="glass-card hover-glow">
+                            <div class="card-icon"><i class="fa-solid fa-eye"></i></div>
+                            <h3 data-i18n="s2-c3-title">Blind Spot Monitoring</h3>
+                            <p data-i18n="s2-c3-desc">Detects vehicles in your blind zones. We calibrate radar sensors embedded in side mirrors and rear bumpers.</p>
+                        </div>
+                        <div class="glass-card hover-glow">
+                            <div class="card-icon"><i class="fa-solid fa-car-burst"></i></div>
+                            <h3 data-i18n="s2-c4-title">Forward Collision Warning</h3>
+                            <p data-i18n="s2-c4-desc">Triggers emergency braking to prevent frontal impacts. Demands absolute target alignment standards.</p>
+                        </div>
+                        <div class="glass-card hover-glow">
+                            <div class="card-icon"><i class="fa-solid fa-square-parking"></i></div>
+                            <h3 data-i18n="s2-c5-title">360° Surround View</h3>
+                            <p data-i18n="s2-c5-desc">Stitches multiple camera feeds for a birds-eye view. Requires multi-point targeting calibration mats.</p>
+                        </div>
+                        <div class="glass-card hover-glow">
+                            <div class="card-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                            <h3 data-i18n="s2-c6-title">Traffic Sign Recognition</h3>
+                            <p data-i18n="s2-c6-desc">Reads speed limits and warning signs. Aligned to prevent false speed reading reports.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: How It Works -->
+            <section class="how-it-works-section py-120 section-bg section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="s3-subtitle">Simplified Safety</span>
+                        <h2 data-i18n="s3-title">Our Mobile Calibration Process</h2>
+                        <p class="section-desc" data-i18n="s3-desc">We bring a fully-equipped mobile lab to your vehicle, conducting a comprehensive multi-step recalibration.</p>
+                    </div>
+                    <div class="process-steps">
+                        <div class="step-card">
+                            <div class="step-num">01</div>
+                            <h3 data-i18n="s3-step1-title">Schedule & Info</h3>
+                            <p data-i18n="s3-step1-desc">Enter your vehicle details online or call us. We verify the specific camera requirements based on your VIN.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">02</div>
+                            <h3 data-i18n="s3-step2-title">Mobile Dispatch</h3>
+                            <p data-i18n="s3-step2-desc">A certified technician arrives in a specialized service van with targeting boards and advanced diagnostic tools.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">03</div>
+                            <h3 data-i18n="s3-step3-title">Pre-Diagnostic Scan</h3>
+                            <p data-i18n="s3-step3-desc">We interface with your vehicle's OBD-II port, reading existing diagnostic codes and verifying camera health.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">04</div>
+                            <h3 data-i18n="s3-step4-title">Precision Alignment</h3>
+                            <p data-i18n="s3-step4-desc">Depending on vehicle model, we conduct physical target setup (Static) or road-run alignment (Dynamic).</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">05</div>
+                            <h3 data-i18n="s3-step5-title">Post-Scan & Test</h3>
+                            <p data-i18n="s3-step5-desc">We generate a detailed digital calibration report, showing successful alignment logs and system status.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">06</div>
+                            <h3 data-i18n="s3-step6-title">Safe To Drive</h3>
+                            <p data-i18n="s3-step6-desc">Your safety systems are certified functional. We handle direct-to-insurance billing so you pay zero out of pocket.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Why Choose Us -->
+            <section class="why-choose-us-section py-120 section-animate">
+                <div class="container split-layout">
+                    <div class="visual-pane">
+                        <div class="image-stack">
+                            <img src="./w3.webp" alt="ADAS Calibration Target" class="stack-img-main">
+                            <img src="./w4.jpg" alt="Mobile Calibration Service" class="stack-img-sub">
+                            <div class="experience-badge">
+                                <span class="exp-num">15+</span>
+                                <span class="exp-text" data-i18n="why-exp">Years Combined Auto Tech Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-pane">
+                        <span class="sub-title" data-i18n="why-subtitle">Why OptiShield?</span>
+                        <h2 data-i18n="why-title">Setting The Benchmark For Safety Recalibration</h2>
+                        <p data-i18n="why-desc">ADAS systems are designed to save lives, but only when they are aligned perfectly. Even a 1-degree camera misalignment can lead to critical system failure on the highway.</p>
+                        
+                        <ul class="bullets-list">
+                            <li>
+                                <div class="bullet-icon"><i class="fa-solid fa-certificate"></i></div>
+                                <div>
+                                    <h4 data-i18n="why-b1-title">Certified Technicians</h4>
+                                    <p data-i18n="why-b1-desc">All our professionals are ASE & ADAS certified with extensive brand-specific training.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="bullet-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                                <div>
+                                    <h4 data-i18n="why-b2-title">Ultimate Mobile Convenience</h4>
+                                    <p data-i18n="why-b2-desc">No need to leave your car at a dealership for hours. We come directly to you.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="bullet-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                                <div>
+                                    <h4 data-i18n="why-b3-title">Insurance Approved Billing</h4>
+                                    <p data-i18n="why-b3-desc">We work with all major insurers. Most calibrations are covered 100% with no deductible.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="bullet-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <div>
+                                    <h4 data-i18n="why-b4-title">Dealer Toolkits, Better Price</h4>
+                                    <p data-i18n="why-b4-desc">We use factory diagnostic setups at a fraction of standard dealership rates.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Interactive Calibration Simulator -->
+            <section class="simulator-section py-120 section-bg section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="sim-subtitle">Interactive Demo</span>
+                        <h2 data-i18n="sim-title">Vehicle Sensors Calibration Blueprint</h2>
+                        <p class="section-desc" data-i18n="sim-desc">Click on different car sensor zones below to see which system governs it and when recalibration is mandatory.</p>
+                    </div>
+
+                    <div class="interactive-simulator-container">
+                        <!-- Left Side: Interactive Vehicle Diagram SVG -->
+                        <div class="sim-visual-side">
+                            <div class="car-wireframe">
+                                <svg viewBox="0 0 800 400" class="car-svg">
+                                    <!-- Car Outline -->
+                                    <path d="M100 280 C100 280 110 200 130 180 C150 160 220 150 250 120 C280 90 320 80 400 80 C480 80 550 90 600 130 C650 170 680 180 700 200 C720 220 730 280 730 280 L750 280 C760 280 770 290 770 300 C770 310 760 320 750 320 L720 320 C710 290 680 270 650 270 C620 270 590 290 580 320 L280 320 C270 290 240 270 210 270 C180 270 150 290 140 320 L80 320 C70 320 60 310 60 300 C60 290 70 280 80 280 Z" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                                    <!-- Wheels -->
+                                    <circle cx="210" cy="320" r="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5,5"/>
+                                    <circle cx="650" cy="320" r="40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5,5"/>
+                                    
+                                    <!-- Interactive Sensor hotspots -->
+                                    <!-- Hotspot 1: Windshield Camera -->
+                                    <g class="sensor-hotspot active" data-sensor="windshield">
+                                        <circle cx="380" cy="115" r="22" class="hotspot-bg"/>
+                                        <circle cx="380" cy="115" r="8" class="hotspot-pulse"/>
+                                        <text x="380" y="119" text-anchor="middle" class="hotspot-lbl">1</text>
+                                    </g>
+                                    <!-- Hotspot 2: Grille Radar -->
+                                    <g class="sensor-hotspot" data-sensor="radar">
+                                        <circle cx="745" cy="240" r="22" class="hotspot-bg"/>
+                                        <circle cx="745" cy="240" r="8" class="hotspot-pulse"/>
+                                        <text x="745" y="244" text-anchor="middle" class="hotspot-lbl">2</text>
+                                    </g>
+                                    <!-- Hotspot 3: Side Mirror Cameras -->
+                                    <g class="sensor-hotspot" data-sensor="mirror">
+                                        <circle cx="430" cy="170" r="22" class="hotspot-bg"/>
+                                        <circle cx="430" cy="170" r="8" class="hotspot-pulse"/>
+                                        <text x="430" y="174" text-anchor="middle" class="hotspot-lbl">3</text>
+                                    </g>
+                                    <!-- Hotspot 4: Rear Bumper Sonar -->
+                                    <g class="sensor-hotspot" data-sensor="rear">
+                                        <circle cx="75" cy="260" r="22" class="hotspot-bg"/>
+                                        <circle cx="75" cy="260" r="8" class="hotspot-pulse"/>
+                                        <text x="75" y="264" text-anchor="middle" class="hotspot-lbl">4</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Sensor Info Pane -->
+                        <div class="sim-info-side">
+                            <div class="sensor-info-card glass-card" id="sensor-card-windshield">
+                                <span class="badge badge-tech"><i class="fa-solid fa-camera"></i> Front Windshield Camera</span>
+                                <h3>Forward-Facing ADAS Camera</h3>
+                                <p>This camera detects lane boundaries, road signs, pedestrians, and vehicles ahead. Mounted on the upper part of the windshield, inside the car cabin.</p>
+                                <div class="trigger-warning">
+                                    <strong><i class="fa-solid fa-triangle-exclamation"></i> Calibrate When:</strong>
+                                    <ul>
+                                        <li>Windshield replacement occurs</li>
+                                        <li>Dashboard warning light illuminates</li>
+                                        <li>Camera mount or housing is adjusted</li>
+                                        <li>Wheel alignment or suspension modification is done</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="sensor-info-card glass-card hidden" id="sensor-card-radar">
+                                <span class="badge badge-tech"><i class="fa-solid fa-satellite-dish"></i> Front Grille Radar</span>
+                                <h3>Long-Range Radar Sensor</h3>
+                                <p>Used primarily by Adaptive Cruise Control (ACC) and Automatic Emergency Braking (AEB) systems to measure distance and relative speed of obstacles.</p>
+                                <div class="trigger-warning">
+                                    <strong><i class="fa-solid fa-triangle-exclamation"></i> Calibrate When:</strong>
+                                    <ul>
+                                        <li>Front bumper replacement or repair</li>
+                                        <li>Collision or minor fender bender</li>
+                                        <li>Radar sensor mounting brackets are disturbed</li>
+                                        <li>Changes in vehicle ride height</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="sensor-info-card glass-card hidden" id="sensor-card-mirror">
+                                <span class="badge badge-tech"><i class="fa-solid fa-video"></i> Side Mirror Cameras</span>
+                                <h3>Surround View & Blind-Spot Cameras</h3>
+                                <p>Provides views for Blind Spot Assist and stitches together the 360-degree overhead parking view on your dashboard console.</p>
+                                <div class="trigger-warning">
+                                    <strong><i class="fa-solid fa-triangle-exclamation"></i> Calibrate When:</strong>
+                                    <ul>
+                                        <li>Side mirror housing replacement</li>
+                                        <li>Camera lens replacement</li>
+                                        <li>Door alignment adjustments</li>
+                                        <li>Side impact damage repair</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="sensor-info-card glass-card hidden" id="sensor-card-rear">
+                                <span class="badge badge-tech"><i class="fa-solid fa-circle-nodes"></i> Rear Bumper Radar/Sonar</span>
+                                <h3>Blind-Spot Detectors & Cross Traffic Alert</h3>
+                                <p>Monitors cars approaching from behind and side lanes, alerting drivers during reversing maneuvers or lane changes.</p>
+                                <div class="trigger-warning">
+                                    <strong><i class="fa-solid fa-triangle-exclamation"></i> Calibrate When:</strong>
+                                    <ul>
+                                        <li>Rear bumper damage or replacement</li>
+                                        <li>Rear body frame repairs</li>
+                                        <li>Suspension replacement</li>
+                                        <li>Error codes registered on OBD-II scanning</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Booking Form / CTA Section -->
+            <section class="booking-cta-section py-120 section-animate">
+                <div class="container">
+                    <div class="glass-card booking-cta-card">
+                        <div class="booking-grid">
+                            <div class="booking-info">
+                                <span class="badge badge-alt" data-i18n="book-badge">Book Online</span>
+                                <h2 data-i18n="book-title">Ready to Recalibrate? <br>Get Your Free Quote Now</h2>
+                                <p data-i18n="book-desc">Our booking process is fast, simple, and insurance-approved. Let us know your vehicle and your location, and we will handle the rest.</p>
+                                <div class="booking-features">
+                                    <div class="b-feat">
+                                        <i class="fa-solid fa-check"></i>
+                                        <span data-i18n="bf-1">Certified ADAS Techs</span>
+                                    </div>
+                                    <div class="b-feat">
+                                        <i class="fa-solid fa-check"></i>
+                                        <span data-i18n="bf-2">Same-day Mobile Dispatch</span>
+                                    </div>
+                                    <div class="b-feat">
+                                        <i class="fa-solid fa-check"></i>
+                                        <span data-i18n="bf-3">Direct Insurance Billing</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="booking-form-wrapper">
+                                <form class="quick-booking-form" id="quick-form-h1">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="h1-year" data-i18n="form-year">Year</label>
+                                            <input type="text" id="h1-year" placeholder="e.g. 2022" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="h1-make" data-i18n="form-make">Make</label>
+                                            <input type="text" id="h1-make" placeholder="e.g. Toyota" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="h1-model" data-i18n="form-model">Model</label>
+                                        <input type="text" id="h1-model" placeholder="e.g. RAV4" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="h1-service" data-i18n="form-service">Required Service</label>
+                                        <select id="h1-service">
+                                            <option value="windshield-calibration" data-i18n="opt-1">Windshield Replacement & Calibration</option>
+                                            <option value="calibration-only" data-i18n="opt-2">ADAS Calibration Only</option>
+                                            <option value="diagnostic-scan" data-i18n="opt-3">OBD-II Pre/Post Diagnostic Scan</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block" data-i18n="form-submit">Get Instantly Connected</button>
+                                </form>
+                                <div class="form-success-message hidden" id="h1-success">
+                                    <i class="fa-regular fa-circle-check success-icon"></i>
+                                    <h3 data-i18n="success-title">Request Received!</h3>
+                                    <p data-i18n="success-desc">An ADAS scheduling specialist will contact you shortly to confirm your mobile dispatch details.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= HOME 2 VIEW ================= -->
+        <div id="view-home2" class="page-view">
+            <!-- Section 1: Hero Section (Home 2) -->
+            <section class="hero-section-h2 section-animate">
+                <div class="container h2-hero-grid">
+                    <div class="h2-hero-text">
+                        <span class="badge badge-accent" data-i18n="h2-badge">Mobile Calibration Command</span>
+                        <h1 data-i18n="h2-title">Auto Glass Safety <br><span class="gradient-text-alt">Redefined</span></h1>
+                        <p data-i18n="h2-desc">Don't risk driving with uncalibrated safety cameras. We provide precise dynamic and static recalibrations at your home or work place with industry-certified precision guarantee.</p>
+                        <div class="hero-ctas">
+                            <a href="#" class="btn btn-accent btn-view-trigger" data-target-view="contact" data-i18n="cta-schedule">Book Service Dispatch</a>
+                            <a href="#" class="btn btn-outline-alt btn-view-trigger" data-target-view="about" data-i18n="cta-who">Who We Are</a>
+                        </div>
+                    </div>
+                    <div class="h2-hero-media">
+                        <div class="media-container-h2">
+                            <img src="./w5.webp" alt="ADAS Testing Machine" class="hero-img-h2">
+                            <div class="floating-stat-card">
+                                <div class="badge-round"><i class="fa-solid fa-location-crosshairs"></i></div>
+                                <div>
+                                    <h4 data-i18n="fl-card-title">Millimeter Accuracy</h4>
+                                    <p data-i18n="fl-card-desc">Laser-Guided Targeting</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Service Coverage Map / Zip Checker -->
+            <section class="coverage-section py-120 section-bg section-animate">
+                <div class="container split-layout">
+                    <div class="text-pane">
+                        <span class="sub-title" data-i18n="cov-subtitle">Dispatch Availability</span>
+                        <h2 data-i18n="cov-title">Mobile Units Standing By</h2>
+                        <p data-i18n="cov-desc">Our specialized calibration vans are dispersed globally to reach you fast. Enter your zip code below to check instant dispatch availability for calibration teams in your region.</p>
+                        
+                        <div class="zip-checker-box">
+                            <div class="input-action-group">
+                                <input type="text" id="zip-input" placeholder="Enter Zip Code (e.g. 90210)">
+                                <button class="btn btn-accent" id="check-zip-btn" data-i18n="cov-btn">Check Location</button>
+                            </div>
+                            <div id="zip-result" class="zip-status-msg"></div>
+                        </div>
+
+                        <div class="location-list">
+                            <div class="loc-item">
+                                <i class="fa-solid fa-map-pin"></i>
+                                <span data-i18n="loc-1">Metro Region Service Coverage</span>
+                            </div>
+                            <div class="loc-item">
+                                <i class="fa-solid fa-map-pin"></i>
+                                <span data-i18n="loc-2">Suburban Mobile Support Groups</span>
+                            </div>
+                            <div class="loc-item">
+                                <i class="fa-solid fa-map-pin"></i>
+                                <span data-i18n="loc-3">Same-Day Urgent Dispatch Windows</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-pane">
+                        <div class="glass-card map-card">
+                            <div class="map-placeholder" style="background-image: linear-gradient(rgba(10, 17, 32, 0.4), rgba(10, 17, 32, 0.6)), url('./w6.webp');">
+                                <div class="map-marker pulse-marker m1" style="top: 30%; left: 40%;"></div>
+                                <div class="map-marker pulse-marker m2" style="top: 55%; left: 65%;"></div>
+                                <div class="map-marker pulse-marker m3" style="top: 70%; left: 25%;"></div>
+                                <div class="van-dispatch-status">
+                                    <div class="status-indicator online"></div>
+                                    <span data-i18n="map-status">14 Mobile Units Active Today</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Vehicle ADAS Lookup -->
+            <section class="vehicle-lookup-section py-120 section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="lookup-subtitle">Is Your Car Equipped?</span>
+                        <h2 data-i18n="lookup-title">ADAS Systems By Car Brand</h2>
+                        <p class="section-desc" data-i18n="lookup-desc">Almost all modern vehicles (2016 and newer) are integrated with front-facing camera systems. Choose your brand to see what system name we calibrate.</p>
+                    </div>
+
+                    <div class="brand-filter-grid">
+                        <button class="brand-tab active" data-brand="toyota">Toyota / Lexus</button>
+                        <button class="brand-tab" data-brand="honda">Honda / Acura</button>
+                        <button class="brand-tab" data-brand="ford">Ford / Lincoln</button>
+                        <button class="brand-tab" data-brand="gm">GM (Chevy/GMC/Cadillac)</button>
+                        <button class="brand-tab" data-brand="subaru">Subaru</button>
+                        <button class="brand-tab" data-brand="euro">German (BMW/Audi/Merc)</button>
+                    </div>
+
+                    <div class="brand-details-card glass-card" id="brand-content-pane">
+                        <div class="brand-layout">
+                            <div class="brand-text">
+                                <h3 id="brand-title">Toyota Safety Sense (TSS)</h3>
+                                <p id="brand-desc">Toyota models utilize TSS (including TSS-P, TSS 2.0, 2.5, and 3.0) which relies on a monocular camera mounted behind the windshield and a millimeter-wave radar behind the front emblem. Calibration is mandatory whenever the windshield is replaced or if the vehicle undergoes height adjustments.</p>
+                                <div class="brand-tech-features">
+                                    <span class="tech-tag"><i class="fa-solid fa-circle-check"></i> Lane Departure Alert</span>
+                                    <span class="tech-tag"><i class="fa-solid fa-circle-check"></i> Dynamic Cruise Control</span>
+                                    <span class="tech-tag"><i class="fa-solid fa-circle-check"></i> Pre-Collision Mitigation</span>
+                                </div>
+                            </div>
+                            <div class="brand-visual-demo">
+                                <img src="./w7.jpg" alt="Toyota ADAS Calibration Setup" class="brand-demo-img" id="brand-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Customer Success / Reviews -->
+            <section class="reviews-section py-120 section-bg section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="rev-subtitle">Safety Testimonials</span>
+                        <h2 data-i18n="rev-title">What Drivers Say About OptiShield</h2>
+                        <p class="section-desc" data-i18n="rev-desc">Read reviews from real drivers whose safety features were saved or restored back to perfection by our teams.</p>
+                    </div>
+
+                    <div class="grid grid-3">
+                        <div class="glass-card review-card">
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-comment">"After Safelite replaced my windshield, my lane departure warning was completely out of line. OptiShield came to my workspace, recalibrated the camera in 40 minutes, and sent the bill straight to my insurance company. Simply brilliant!"</p>
+                            <div class="review-author">
+                                <div class="author-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                                <div>
+                                    <h5>David Miller</h5>
+                                    <span class="author-car">2021 Honda Accord</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card review-card">
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-comment">"My dealership wanted to charge me $600 out of pocket for dynamic alignment and keep the vehicle overnight. OptiShield completed static alignment right in my driveway, and my insurer covered the whole cost. Highly recommend!"</p>
+                            <div class="review-author">
+                                <div class="author-avatar"><i class="fa-solid fa-user-ninja"></i></div>
+                                <div>
+                                    <h5>Sarah Jenkins</h5>
+                                    <span class="author-car">2019 Subaru Outback</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card review-card">
+                            <div class="review-stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-comment">"Super responsive customer support. The technician explained the differences between dynamic and static settings and showed me the sensor pre-scan logs on his tablet. The absolute gold standard of auto service."</p>
+                            <div class="review-author">
+                                <div class="author-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                                <div>
+                                    <h5>Marcus Vance</h5>
+                                    <span class="author-car">2022 Ford F-150</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Safety Standards & Badges -->
+            <section class="safety-standards-section py-120 section-animate">
+                <div class="container split-layout">
+                    <div class="visual-pane">
+                        <div class="standards-visual">
+                            <img src="./w8.webp" alt="ADAS Calibration Diagnostic Screen" class="std-img">
+                            <div class="glass-tag"><i class="fa-solid fa-shield"></i> Safety First Compliance</div>
+                        </div>
+                    </div>
+                    <div class="text-pane">
+                        <span class="sub-title" data-i18n="std-subtitle">Compliance Standards</span>
+                        <h2 data-i18n="std-title">OEM-Compliant Diagnostic Calibrations</h2>
+                        <p data-i18n="std-desc">Every calibration procedure is executed in strict alignment with guidelines specified by automotive safety bodies and vehicle manufacturers. We deliver nothing less than dealership-grade compliance.</p>
+                        
+                        <div class="badges-row">
+                            <div class="std-badge">
+                                <i class="fa-solid fa-car-on"></i>
+                                <span>I-CAR Standards</span>
+                            </div>
+                            <div class="std-badge">
+                                <i class="fa-solid fa-award"></i>
+                                <span>ASE Certified</span>
+                            </div>
+                            <div class="std-badge">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span>NHTSA Regulated</span>
+                            </div>
+                        </div>
+
+                        <div class="detailed-accordion">
+                            <div class="acc-item">
+                                <div class="acc-header">
+                                    <span>Federal Motor Vehicle Safety (FMVSS) Alignment</span>
+                                    <i class="fa-solid fa-plus"></i>
+                                </div>
+                                <div class="acc-body">
+                                    <p>We ensure windshield glass density and visual clarity coefficients meet FMVSS 205 guidelines before camera alignment starts.</p>
+                                </div>
+                            </div>
+                            <div class="acc-item">
+                                <div class="acc-header">
+                                    <span>Certified Alignment Environment Check</span>
+                                    <i class="fa-solid fa-plus"></i>
+                                </div>
+                                <div class="acc-body">
+                                    <p>Our mobile units verify floor levelness, ambient lighting parameters, and target spacing dimensions using sonar scanners before initiating calibration.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Quote Estimator -->
+            <section class="quote-estimator-section py-120 section-bg section-animate">
+                <div class="container">
+                    <div class="glass-card quote-estimator-card">
+                        <div class="estimator-header text-center">
+                            <span class="sub-title" data-i18n="est-subtitle">Instant Estimate</span>
+                            <h2 data-i18n="est-title">ADAS Service Cost Calculator</h2>
+                            <p data-i18n="est-desc">Determine your estimated out-of-pocket costs based on your service requirements and insurance coverage options.</p>
+                        </div>
+
+                        <div class="calculator-grid">
+                            <div class="calculator-inputs">
+                                <div class="form-group">
+                                    <label for="calc-service" data-i18n="calc-serv">Service Type</label>
+                                    <select id="calc-service">
+                                        <option value="calib-only" data-price="250">Camera Recalibration Only</option>
+                                        <option value="glass-calib" data-price="750">Windshield Replacement & Calibration</option>
+                                        <option value="multi-calib" data-price="400">Multi-System Recalibration (Camera + Radar)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="calc-insurance" data-i18n="calc-ins">Insurance Coverage</label>
+                                    <select id="calc-insurance">
+                                        <option value="full-coverage" data-discount="1.0">Comprehensive Ins. (100% Covered)</option>
+                                        <option value="deductible" data-discount="0.5">Insurance with Deductible (50% Covered)</option>
+                                        <option value="no-insurance" data-discount="0.0">No Insurance (Self-Pay Cash Price)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="calc-mode" data-i18n="calc-md">Calibration Procedure</label>
+                                    <div class="radio-toggle-group">
+                                        <label class="radio-label">
+                                            <input type="radio" name="calc-mode" value="static" checked>
+                                            <span>Static (Target Board)</span>
+                                        </label>
+                                        <label class="radio-label">
+                                            <input type="radio" name="calc-mode" value="dynamic">
+                                            <span>Dynamic (Road Run)</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="calculator-results text-center">
+                                <h3 data-i18n="calc-est-title">Your Estimated Cost</h3>
+                                <div class="price-display">
+                                    <span class="currency">$</span><span class="price-val" id="calculated-price">0</span>
+                                </div>
+                                <p class="deductible-note" id="price-disclaimer">Your comprehensive auto insurance is expected to cover 100% of this cost. Deductible: $0.</p>
+                                <a href="#" class="btn btn-accent btn-block btn-view-trigger" data-target-view="contact" data-i18n="calc-cta">Lock In This Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= ABOUT VIEW ================= -->
+        <div id="view-about" class="page-view">
+            <!-- Section 1: About Hero -->
+            <section class="about-hero-section py-120 section-animate" style="background-image: linear-gradient(rgba(10, 17, 32, 0.9), rgba(10, 17, 32, 0.95)), url('./w9.jpg'); background-size: cover; background-position: center;">
+                <div class="container text-center py-60">
+                    <span class="sub-title" data-i18n="ab-hero-subtitle">Our Corporate Mission</span>
+                    <h1 data-i18n="ab-hero-title">Ensuring Road Safety, <br><span class="gradient-text">One Camera At A Time</span></h1>
+                    <p class="section-desc mx-auto" data-i18n="ab-hero-desc">Learn how OptiShield transitioned from a traditional auto glass repair shop to the region's leading pioneer in mobile ADAS safety alignment technologies.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Our Story / Timeline -->
+            <section class="our-story-section py-120 section-animate">
+                <div class="container split-layout">
+                    <div class="text-pane">
+                        <span class="sub-title" data-i18n="story-subtitle">The OptiShield Journey</span>
+                        <h2 data-i18n="story-title">From Glass Repair To Smart Automotive Calibration</h2>
+                        <p data-i18n="story-desc">As passenger cars evolved with integrated cameras, traditional auto glass shops fell behind. We saw the safety threat of uncalibrated windshield cameras and built a specialized division equipped to calibrate any make or model directly on-site.</p>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>2015 - Traditional Glass Beginnings</h4>
+                                    <p>Founded as a standard auto glass repair service, focusing on windshield replacements and chip repairs.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>2018 - The ADAS Integration Wave</h4>
+                                    <p>Automobile manufacturers integrate safety cameras behind the rearview mirror. We invest in static target boards and calibration toolkits.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h4>2022 - Pioneer Mobile Lab Launch</h4>
+                                    <p>We launch our first fleet of specialized mobile calibration vans, bringing complex diagnostic targets directly to customer driveways.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-pane">
+                        <div class="about-visual-card">
+                            <img src="./w10.webp" alt="ADAS System Setup Dashboard" class="story-img">
+                            <div class="overlay-details">
+                                <h4 data-i18n="story-ov-title">Certified OEM Calibration Standard</h4>
+                                <p data-i18n="story-ov-desc">Serving over 100 zip codes daily with precision tools.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Meet The Experts -->
+            <section class="team-section py-120 section-bg section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="team-subtitle">Elite Technicians</span>
+                        <h2 data-i18n="team-title">Our Certified Specialists</h2>
+                        <p class="section-desc" data-i18n="team-desc">Meet the engineers who guarantee the precision alignment of your vehicle's safety features.</p>
+                    </div>
+
+                    <div class="grid grid-3">
+                        <div class="glass-card team-card">
+                            <div class="team-avatar">
+                                <img src="./male1.avif" alt="Robert Vance">
+                            </div>
+                            <h3>Robert Vance</h3>
+                            <span class="team-role" data-i18n="tr-1">Lead ADAS Calibration Specialist</span>
+                            <p data-i18n="td-1">12 years of experience in automotive electronics and factory diagnostic calibrations.</p>
+                        </div>
+                        <div class="glass-card team-card">
+                            <div class="team-avatar">
+                                <img src="./f1.avif" alt="Maria Sterling">
+                            </div>
+                            <h3>Maria Sterling</h3>
+                            <span class="team-role" data-i18n="tr-2">Chief Fleet Diagnostic Officer</span>
+                            <p data-i18n="td-2">Expert in multi-vehicle fleet sensor profiling and dynamic diagnostic scans.</p>
+                        </div>
+                        <div class="glass-card team-card">
+                            <div class="team-avatar">
+                                <img src="./male2.avif" alt="Jason Finch">
+                            </div>
+                            <h3>Jason Finch</h3>
+                            <span class="team-role" data-i18n="tr-3">Mobile Dispatch Lead Coordinator</span>
+                            <p data-i18n="td-3">Ensures calibration rigs are pre-programmed for the specific vehicle specs prior to dispatch.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Technology We Use -->
+            <section class="tech-section py-120 section-animate">
+                <div class="container split-layout">
+                    <div class="visual-pane">
+                        <div class="image-stack">
+                            <img src="./w11.webp" alt="ADAS Calibration Diagnostic Device" class="stack-img-main">
+                            <img src="./w1.jpg" alt="Automobile Diagnostic Board" class="stack-img-sub">
+                        </div>
+                    </div>
+                    <div class="text-pane">
+                        <span class="sub-title" data-i18n="tech-subtitle">Our Diagnostic Toolkit</span>
+                        <h2 data-i18n="tech-title">OEM-Grade Target Boards & Scanners</h2>
+                        <p data-i18n="tech-desc">We make zero compromises on diagnostic equipment. Our calibration systems represent the gold standard of precision engineering, matching or exceeding dealership capacities.</p>
+                        
+                        <div class="tech-specs-grid">
+                            <div class="spec-card">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <h4>Laser Precision Targeting</h4>
+                                <p>Ensures alignment grids sit exactly parallel to the vehicle rear axle centerline within 0.5 millimeters.</p>
+                            </div>
+                            <div class="spec-card">
+                                <i class="fa-solid fa-terminal"></i>
+                                <h4>OBD-II Interface Coding</h4>
+                                <p>Allows technicians to clear fault codes and trigger camera learning modules directly on the ECU.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Our Core Values -->
+            <section class="values-section py-120 section-bg section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="val-subtitle">Company Philosophy</span>
+                        <h2 data-i18n="val-title">The Foundation of Our Business</h2>
+                        <p class="section-desc" data-i18n="val-desc">Four core pillars that govern every service calibration dispatch we handle.</p>
+                    </div>
+
+                    <div class="grid grid-4">
+                        <div class="glass-card value-card">
+                            <div class="val-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <h3 data-i18n="val1-t">Millimeter Accuracy</h3>
+                            <p data-i18n="val1-d">We align sensors to strict physical parameters, ignoring quick fixes or calibration shortcuts.</p>
+                        </div>
+                        <div class="glass-card value-card">
+                            <div class="val-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3 data-i18n="val2-t">Road Safety First</h3>
+                            <p data-i18n="val2-d">We verify system performance with post-diagnostic scans, releasing the car only when certified safe.</p>
+                        </div>
+                        <div class="glass-card value-card">
+                            <div class="val-icon"><i class="fa-solid fa-clock"></i></div>
+                            <h3 data-i18n="val3-t">Valued Time</h3>
+                            <p data-i18n="val3-d">Our mobile labs come directly to you, saving you hours of waiting at a dealership lounge.</p>
+                        </div>
+                        <div class="glass-card value-card">
+                            <div class="val-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            <h3 data-i18n="val4-t">Zero Extra Costs</h3>
+                            <p data-i18n="val4-d">We manage billing approvals directly with your insurer, avoiding surprise out-of-pocket fees.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Insurance Partnerships -->
+            <section class="insurance-section py-120 section-animate">
+                <div class="container text-center">
+                    <span class="sub-title" data-i18n="ins-subtitle">Seamless Insurance Claims</span>
+                    <h2 data-i18n="ins-title">Accepted By All Major Insurance Providers</h2>
+                    <p class="section-desc mx-auto" data-i18n="ins-desc">We work directly with claims adjusters to process your calibration invoice. Your safety systems are restored under comprehensive insurance coverage guidelines.</p>
+                    
+                    <div class="insurance-logos-grid">
+                        <div class="ins-logo-card"><i class="fa-solid fa-building-shield"></i> StateFarm</div>
+                        <div class="ins-logo-card"><i class="fa-solid fa-shield-cat"></i> GEICO</div>
+                        <div class="ins-logo-card"><i class="fa-solid fa-crosshairs"></i> Progressive</div>
+                        <div class="ins-logo-card"><i class="fa-solid fa-umbrella"></i> Travelers</div>
+                        <div class="ins-logo-card"><i class="fa-solid fa-house-chimney-medical"></i> Allstate</div>
+                        <div class="ins-logo-card"><i class="fa-solid fa-lock"></i> Liberty Mutual</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= SERVICES VIEW ================= -->
+        <div id="view-services" class="page-view">
+            <!-- Section 1: Services Hero -->
+            <section class="services-hero-section py-120 section-animate" style="background-image: linear-gradient(rgba(10, 17, 32, 0.9), rgba(10, 17, 32, 0.95)), url('./w12.jpg'); background-size: cover; background-position: center;">
+                <div class="container text-center py-60">
+                    <span class="sub-title" data-i18n="serv-hero-subtitle">Automotive Calibration Systems</span>
+                    <h1 data-i18n="serv-hero-title">Our Specialized ADAS Solutions</h1>
+                    <p class="section-desc mx-auto" data-i18n="serv-hero-desc">We provide expert mobile static target layouts, dynamic alignment runs, and digital diagnostics scans for all modern passenger vehicle classes.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Static Calibration Detail -->
+            <section class="service-detail-section py-120 section-animate">
+                <div class="container split-layout">
+                    <div class="text-pane">
+                        <span class="badge badge-accent" data-i18n="det-1-b">Precision Target Setup</span>
+                        <h2 data-i18n="det-1-t">Static ADAS Recalibration</h2>
+                        <p data-i18n="det-1-d">Static calibration takes place in a highly controlled environment. Our technician sets up OEM-specific target boards at precise distances from the vehicle bumper, aligning them via laser coordinates. The vehicle's computer reads the targets, calibrating its camera offsets instantly.</p>
+                        
+                        <div class="details-checklist">
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-accent"></i>
+                                <span>Required for: Toyota, Honda, Nissan, Subaru, Mercedes</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-accent"></i>
+                                <span>Laser-measured targeting arrays aligned to center axis</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-accent"></i>
+                                <span>Completed inside flat, well-lit spaces like garages or level driveways</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="visual-pane">
+                        <div class="service-visual-box">
+                            <img src="./w4.jpg" alt="Static ADAS Target Boards Setup" class="serv-det-img">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Dynamic Calibration Detail -->
+            <section class="service-detail-section py-120 section-bg section-animate">
+                <div class="container split-layout rev-mobile">
+                    <div class="visual-pane">
+                        <div class="service-visual-box">
+                            <img src="./w6.webp" alt="Dynamic ADAS Calibration On Road" class="serv-det-img">
+                        </div>
+                    </div>
+                    <div class="text-pane">
+                        <span class="badge" data-i18n="det-2-b">On-Road Alignment Run</span>
+                        <h2 data-i18n="det-2-t">Dynamic ADAS Recalibration</h2>
+                        <p data-i18n="det-2-d">Dynamic calibration requires driving the vehicle on structured roadways at specific speeds while hooked to a diagnostics scanner. The camera tracks road markings, barrier edges, and vehicle traffic patterns, automatically adjusting sensor positioning parameters over a 15 to 30-minute run.</p>
+                        
+                        <div class="details-checklist">
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-primary"></i>
+                                <span>Required for: Ford, GM, BMW, Volvo, Chrysler</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-primary"></i>
+                                <span>Requires dry weather conditions with clear lane markings</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-primary"></i>
+                                <span>Diagnostic module logs active road alignments in real time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Glass & Calibration Combo -->
+            <section class="service-detail-section py-120 section-animate">
+                <div class="container split-layout">
+                    <div class="text-pane">
+                        <span class="badge badge-tech" data-i18n="det-3-b">One-Stop Solution</span>
+                        <h2 data-i18n="det-3-t">Windshield Replacement & Calibration</h2>
+                        <p data-i18n="det-3-d">Replacing a cracked smart windshield without calibrating its camera is a major safety hazard. We manage the entire replacement and immediate sensor calibration in a single dispatch. Our tech fits premium glass and aligns the cameras in one visit, saving you multiple appointments.</p>
+                        
+                        <ul class="simple-bullet-list">
+                            <li><i class="fa-solid fa-shield"></i> OEM-equivalent glass clarity and sensor fitment specs</li>
+                            <li><i class="fa-solid fa-shield"></i> Guaranteed seal integrity with rapid-cure adhesives</li>
+                            <li><i class="fa-solid fa-shield"></i> Immediate post-replacement sensor calibrations</li>
+                        </ul>
+                    </div>
+                    <div class="visual-pane">
+                        <div class="service-visual-box">
+                            <img src="./w9.jpg" alt="Windshield Replacement Technician" class="serv-det-img">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Pre & Post Diagnostic Scanning -->
+            <section class="service-detail-section py-120 section-bg section-animate">
+                <div class="container split-layout rev-mobile">
+                    <div class="visual-pane">
+                        <div class="service-visual-box">
+                            <img src="./w11.webp" alt="Diagnostics Tool Scanner" class="serv-det-img">
+                        </div>
+                    </div>
+                    <div class="text-pane">
+                        <span class="badge badge-accent" data-i18n="det-4-b">Digital Safety Trail</span>
+                        <h2 data-i18n="det-4-t">Pre & Post Scan Diagnostic Reports</h2>
+                        <p data-i18n="det-4-d">We generate verifiable digital proof of your safety systems' health. Before calibration, we scan for hidden Diagnostic Trouble Codes (DTCs). After alignment, we scan again to confirm all codes are resolved, providing a detailed PDF certificate for your insurance company records.</p>
+                        
+                        <div class="details-checklist">
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-accent"></i>
+                                <span>Verifiable system scan reports emailed to you immediately</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-accent"></i>
+                                <span>Clears false dashboard alerts and warning signals</span>
+                            </div>
+                            <div class="check-item">
+                                <i class="fa-solid fa-circle-check text-accent"></i>
+                                <span>Essential document trail for insurance audit compliance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Fleet Services -->
+            <section class="fleet-services-section py-120 section-animate">
+                <div class="container text-center">
+                    <span class="sub-title" data-i18n="fleet-subtitle">Commercial Fleet Support</span>
+                    <h2 data-i18n="fleet-title">ADAS Management For Business Fleets</h2>
+                    <p class="section-desc mx-auto" data-i18n="fleet-desc">Keep your delivery vans, rental cars, and company fleets safe on the road. We provide custom service agreements and immediate dispatch priorities for corporate vehicle operators.</p>
+                    
+                    <div class="grid grid-3 py-60">
+                        <div class="glass-card fleet-card">
+                            <div class="fleet-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                            <h3 data-i18n="fleet-c1-t">Vans & Delivery Fleets</h3>
+                            <p data-i18n="fleet-c1-d">Rapid-response calibration packages to minimize fleet downtime and driver risk metrics.</p>
+                        </div>
+                        <div class="glass-card fleet-card">
+                            <div class="fleet-icon"><i class="fa-solid fa-car-side"></i></div>
+                            <h3 data-i18n="fleet-c2-t">Rental & Service Car Management</h3>
+                            <p data-i18n="fleet-c2-d">Pre-scheduled monthly alignments for rental and utility fleets, keeping safety systems verified.</p>
+                        </div>
+                        <div class="glass-card fleet-card">
+                            <div class="fleet-icon"><i class="fa-solid fa-handshake"></i></div>
+                            <h3 data-i18n="fleet-c3-t">Custom corporate pricing</h3>
+                            <p data-i18n="fleet-c3-d">Bulk service discounts and priority dispatch lanes for dedicated fleet managers.</p>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn btn-accent btn-view-trigger" data-target-view="contact" data-i18n="fleet-cta">Contact Fleet Division</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= CONTACT VIEW ================= -->
+        <div id="view-contact" class="page-view">
+            <!-- Section 1: Contact Hero -->
+            <section class="contact-hero-section py-120 section-animate" style="background-image: linear-gradient(rgba(10, 17, 32, 0.9), rgba(10, 17, 32, 0.95)), url('./w2.jpeg'); background-size: cover; background-position: center;">
+                <div class="container text-center py-60">
+                    <span class="sub-title" data-i18n="con-hero-subtitle">Get In Touch</span>
+                    <h1 data-i18n="con-hero-title">Request Mobile Service Dispatch</h1>
+                    <p class="section-desc mx-auto" data-i18n="con-hero-desc">Fill out our booking inquiry below to get a free estimate. Our scheduling team will confirm your mobile technician arrival details within minutes.</p>
+                </div>
+            </section>
+
+            <!-- Section 2: Contact Form & Info -->
+            <section class="contact-form-section py-120 section-animate">
+                <div class="container split-layout">
+                    <!-- Contact Information Column -->
+                    <div class="text-pane contact-info-pane">
+                        <span class="sub-title" data-i18n="con-info-sub">Direct Channels</span>
+                        <h2 data-i18n="con-info-title">Connect with ADAS Engineers</h2>
+                        <p data-i18n="con-info-desc">Have questions about target settings, insurance billing, or calibration details? Our certified specialists are standing by to guide you through the process.</p>
+                        
+                        <div class="contact-cards-stack">
+                            <div class="contact-card">
+                                <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <h4 data-i18n="cc-1-t">Call Our Hotline</h4>
+                                    <p class="c-detail">1-800-555-ADAS (2327)</p>
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <h4 data-i18n="cc-2-t">Email Our Advisors</h4>
+                                    <p class="c-detail">dispatch@optishieldadas.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-card">
+                                <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <h4 data-i18n="cc-3-t">Dispatch Operations Hours</h4>
+                                    <p class="c-detail">Mon - Sat: 7:00 AM - 7:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Column -->
+                    <div class="visual-pane">
+                        <div class="glass-card contact-form-card">
+                            <form class="main-contact-form" id="detailed-booking-form">
+                                <h3 data-i18n="cf-title">Book A Calibration Technician</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="c-name" data-i18n="cf-name">Full Name</label>
+                                        <input type="text" id="c-name" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-phone" data-i18n="cf-phone">Phone Number</label>
+                                        <input type="tel" id="c-phone" placeholder="(555) 000-0000" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="c-email" data-i18n="cf-email">Email Address</label>
+                                    <input type="email" id="c-email" placeholder="john@example.com" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="c-year" data-i18n="form-year">Year</label>
+                                        <input type="text" id="c-year" placeholder="e.g. 2021" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-make" data-i18n="form-make">Make</label>
+                                        <input type="text" id="c-make" placeholder="e.g. Nissan" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="c-model" data-i18n="form-model">Model</label>
+                                        <input type="text" id="c-model" placeholder="e.g. Rogue" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-zip" data-i18n="cf-zip">Service Zip Code</label>
+                                        <input type="text" id="c-zip" placeholder="e.g. 90210" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="c-insurance" data-i18n="cf-ins">Insurance Carrier</label>
+                                    <input type="text" id="c-insurance" placeholder="e.g. State Farm, Geico, or Cash Pay">
+                                </div>
+                                <div class="form-group">
+                                    <label for="c-message" data-i18n="cf-msg">Additional Vehicle Details / Special Requests</label>
+                                    <textarea id="c-message" rows="4" placeholder="e.g. Windshield is being replaced on Tuesday morning..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block" data-i18n="cf-submit">Submit Booking Inquiry</button>
+                            </form>
+                            <div class="form-success-message hidden" id="contact-success">
+                                <i class="fa-regular fa-circle-check success-icon"></i>
+                                <h3 data-i18n="cf-success-t">Inquiry Submitted Successfully!</h3>
+                                <p data-i18n="cf-success-d">A service dispatcher has queued your vehicle details and will call or text you shortly to lock in your booking window.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Live Map & Dispatch Coverage -->
+            <section class="live-map-section py-120 section-bg section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="map-sub">Dispatch Mapping</span>
+                        <h2 data-i18n="map-title">Calibration Centers & Mobile Dispatch Zone</h2>
+                        <p class="section-desc" data-i18n="map-desc">Check the visual mapping of our primary diagnostic facilities and the full boundaries of our daily mobile technician dispatch grid.</p>
+                    </div>
+                    <div class="map-layout">
+                        <!-- Map Sidebar Panel -->
+                        <div class="map-sidebar-panel glass-card">
+                            <h3 class="panel-title"><i class="fa-solid fa-satellite-dish"></i> Live Dispatch Center</h3>
+                            <p class="panel-desc">Real-time status of our mobile units and calibration bays.</p>
+                            
+                            <div class="status-indicators">
+                                <div class="status-item">
+                                    <span class="status-dot online"></span>
+                                    <span class="status-text"><strong>HQ Diagnostics Hub:</strong> Operational</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-dot active-unit"></span>
+                                    <span class="status-text"><strong>Active Dispatch Teams:</strong> 14 Units On-Road</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-dot queue"></span>
+                                    <span class="status-text"><strong>Pending Calibrations:</strong> 3 Queued</span>
+                                </div>
+                            </div>
+
+                            <hr class="panel-divider">
+
+                            <div class="dispatch-stats">
+                                <div class="stat-box">
+                                    <span class="stat-num">99.8%</span>
+                                    <span class="stat-lbl">Alignment Accuracy</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-num">&lt; 45m</span>
+                                    <span class="stat-lbl">Avg Response Time</span>
+                                </div>
+                            </div>
+
+                            <div class="active-zones">
+                                <h4 class="zones-title"><i class="fa-solid fa-map-location-dot"></i> Active Coverage Hubs</h4>
+                                <ul class="zones-list">
+                                    <li><i class="fa-solid fa-location-dot"></i> North Sector (Van #3, #7)</li>
+                                    <li><i class="fa-solid fa-location-dot"></i> Central Hub (Van #1, #2, #8)</li>
+                                    <li><i class="fa-solid fa-location-dot"></i> South/West Coast (Van #5, #11)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Map Visualization Container -->
+                        <div class="map-visual-container glass-card">
+                            <div id="map-element" style="width: 100%; height: 100%; min-height: 500px; border-radius: 12px; z-index: 1;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: FAQ Section -->
+            <section class="faq-section py-120 section-animate">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <span class="sub-title" data-i18n="faq-sub">Common Queries</span>
+                        <h2 data-i18n="faq-title">Frequently Asked Questions</h2>
+                        <p class="section-desc" data-i18n="faq-desc">Find answers to the most common questions regarding windshield ADAS calibrations, pricing, and insurance approvals.</p>
+                    </div>
+
+                    <div class="faq-grid">
+                        <div class="faq-item glass-card">
+                            <h3 class="faq-question">What is ADAS and why does it need calibration? <i class="fa-solid fa-chevron-down"></i></h3>
+                            <div class="faq-answer">
+                                <p>ADAS stands for Advanced Driver Assistance Systems (like lane departure, automatic braking, adaptive cruise control). When a windshield is replaced, the camera's angle change slightly, which can skew the radar coordinates and safety calculations. Calibration restores sensor accuracy to factory settings.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item glass-card">
+                            <h3 class="faq-question">What happens if I don't calibrate the camera? <i class="fa-solid fa-chevron-down"></i></h3>
+                            <div class="faq-answer">
+                                <p>Failing to calibrate can lead to dangerous malfunctions, such as the car braking randomly on the highway, drifting out of lanes without warnings, or failing to identify a crash risk. In some instances, it might register dashboard errors and disable ADAS functions completely.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item glass-card">
+                            <h3 class="faq-question">Will my auto insurance cover the cost of calibration? <i class="fa-solid fa-chevron-down"></i></h3>
+                            <div class="faq-answer">
+                                <p>Yes! In almost all states, comprehensive auto insurance covers ADAS calibration 100% when it is required due to a windshield replacement. We coordinate details directly with your insurer, resulting in $0 out-of-pocket costs for you.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item glass-card">
+                            <h3 class="faq-question">How long does a mobile calibration service take? <i class="fa-solid fa-chevron-down"></i></h3>
+                            <div class="faq-answer">
+                                <p>A standard static calibration takes between 40 to 60 minutes. Dynamic calibrations can take 30 to 45 minutes on the road, depending on active highway traffic conditions.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item glass-card">
+                            <h3 class="faq-question">What is the difference between static and dynamic calibration? <i class="fa-solid fa-chevron-down"></i></h3>
+                            <div class="faq-answer">
+                                <p>Static calibration occurs in a stable service area using laser guidelines and visual target boards. Dynamic calibration requires hooking up a scanner and driving the vehicle on the road for a set period. Each car model requires a specific alignment procedure.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item glass-card">
+                            <h3 class="faq-question">Can you calibrate sensors if my vehicle has been lifted? <i class="fa-solid fa-chevron-down"></i></h3>
+                            <div class="faq-answer">
+                                <p>Yes, but suspension lifts or tire size adjustments change camera heights. We calibrate safety systems to match the modified dimensions, ensuring proper safety margins are maintained.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Emergency Replacement Alert Section -->
+            <section class="emergency-alert-section py-120 section-bg section-animate">
+                <div class="container text-center">
+                    <div class="emergency-box glass-card">
+                        <div class="emergency-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <h2 data-i18n="em-title">Urgent Windshield Replacement Needed?</h2>
+                        <p class="section-desc mx-auto" data-i18n="em-desc">Have a severely cracked windshield that poses an immediate safety risk? We provide emergency glass dispatch and target calibrations within 24 hours.</p>
+                        <a href="tel:18005552327" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call 1-800-555-ADAS Now</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Social Connect & Review Feeds -->
+            <section class="social-connect-section py-120 section-animate">
+                <div class="container text-center">
+                    <span class="sub-title" data-i18n="soc-subtitle">Follow Our Deployments</span>
+                    <h2 data-i18n="soc-title">Stay Connected With Safety Teams</h2>
+                    <p class="section-desc mx-auto" data-i18n="soc-desc">Follow our technicians across social networks as they deploy precision safety systems on high-performance vehicles daily.</p>
+                    
+                    <div class="social-links-row">
+                        <a href="#" class="social-circle-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-circle-btn"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-circle-btn"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-circle-btn"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-circle-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand-col">
+                <a href="#" class="logo footer-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-crosshairs"></i></div>
+                    <span class="logo-text">Opti<span class="highlight">Shield</span></span>
+                </a>
+                <p class="footer-desc" data-i18n="foot-desc">Premium mobile auto glass replacement and precision Advanced Driver Assistance Systems (ADAS) sensor calibrations. Serving drivers nationwide with OEM safety certifications.</p>
+                <div class="copyright-text">
+                    &copy; 2026 OptiShield ADAS Inc. All Rights Reserved.
+                </div>
+            </div>
+            
+            <div class="footer-links-col">
+                <h4 data-i18n="foot-links-title">Quick Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#" class="btn-view-trigger" data-target-view="home1" data-i18n="nav-home1">Home Style 1</a></li>
+                    <li><a href="#" class="btn-view-trigger" data-target-view="home2" data-i18n="nav-home2">Home Style 2</a></li>
+                    <li><a href="#" class="btn-view-trigger" data-target-view="about" data-i18n="nav-about">About Us</a></li>
+                    <li><a href="#" class="btn-view-trigger" data-target-view="services" data-i18n="nav-services">Our Services</a></li>
+                    <li><a href="#" class="btn-view-trigger" data-target-view="contact" data-i18n="nav-contact">Book Appointment</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-info-col">
+                <h4 data-i18n="foot-contact-title">Contact Dispatch</h4>
+                <p class="footer-info-item"><i class="fa-solid fa-phone"></i> 1-800-555-ADAS (2327)</p>
+                <p class="footer-info-item"><i class="fa-solid fa-envelope"></i> dispatch@optishieldadas.com</p>
+                <p class="footer-info-item"><i class="fa-solid fa-map-location-dot"></i> 8420 Precision Way, Suite 100, Diagnostics City</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
