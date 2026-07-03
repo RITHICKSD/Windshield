@@ -916,19 +916,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // -------------------------------------------------------------
     // 8. FAQ Accordions (Contact Page)
     // -------------------------------------------------------------
-    const faqItems = document.querySelectorAll(".faq-item");
-    faqItems.forEach(item => {
-        const question = item.querySelector(".faq-question");
-        question.addEventListener("click", () => {
-            const isOpen = item.classList.contains("open");
-            
-            faqItems.forEach(i => i.classList.remove("open"));
-            
-            if (!isOpen) {
-                item.classList.add("open");
-            }
-        });
-    });
+    // FAQ interactions disabled: answers are shown by default as static content.
 
     // -------------------------------------------------------------
     // 9. ADAS Service Quote Estimator (Home 2 Cost Calculator)

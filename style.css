@@ -21,8 +21,9 @@
 
 /* Variables & Theme Colors */
 :root {
-    --font-heading: 'Charlesworth', 'Cinzel Decorative', 'Cinzel', 'Playfair Display', 'Outfit', serif;
-    --font-body: 'Charlesworth', 'Cinzel', 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Plus Jakarta Sans', 'Outfit', 'Inter', sans-serif;
+    --font-logo: 'Charlesworth', 'Plus Jakarta Sans', 'Outfit', sans-serif;
+    --font-body: 'Inter', 'Plus Jakarta Sans', 'Outfit', sans-serif;
 
     /* Transition Speeds */
     --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -118,7 +119,7 @@ input, select, textarea, button {
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.25;
     margin-bottom: 0.5rem;
 }
@@ -137,6 +138,7 @@ h3 {
 
 p {
     color: var(--text-muted);
+    font-weight: 450;
     margin-bottom: 1.25rem;
 }
 
@@ -229,13 +231,13 @@ p {
 }
 
 .sub-title {
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    letter-spacing: 2px;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
     font-weight: 700;
     color: var(--primary-color);
     display: block;
     margin-bottom: 0.75rem;
+    text-transform: none;
 }
 
 /* Glassmorphism Cards */
@@ -285,6 +287,10 @@ p {
     cursor: pointer;
     transition: transform var(--transition-fast), background var(--transition-mid), box-shadow var(--transition-mid), border var(--transition-mid);
     font-size: 0.95rem;
+}
+
+.btn i {
+    margin-right: 0.6rem;
 }
 
 .btn:active {
@@ -367,22 +373,37 @@ body.light-theme .main-header {
 .logo {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 1.5rem;
-    font-weight: 800;
-    font-family: var(--font-heading);
+    gap: 0.85rem;
+    font-size: 1.55rem;
+    font-weight: 700;
+    font-family: var(--font-logo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .logo-icon {
-    width: 40px;
-    height: 40px;
-    background: var(--gradient-hero);
-    border-radius: 10px;
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, rgba(0,180,216,0.95), rgba(114,9,183,0.95));
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #fff;
     font-size: 1.25rem;
+    box-shadow: 0 10px 25px rgba(0, 180, 216, 0.18);
+}
+
+.logo-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.logo-text .highlight {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .logo-text .highlight {
@@ -721,16 +742,20 @@ body.light-theme .icon-moon {
 
 .hero-ctas {
     display: flex;
-    gap: 1.25rem;
-    margin-bottom: 3.5rem;
+    gap: 1rem;
+    margin-bottom: 2rem;
     flex-wrap: wrap;
 }
 
 .hero-stats {
     display: flex;
-    gap: 3rem;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    justify-content: center;
+    margin-top: 0.5rem;
     border-top: 1px solid var(--border-card);
-    padding-top: 2rem;
+    padding-top: 1.75rem;
+    transform: translateY(-1rem);
 }
 
 .stat-number {
@@ -893,6 +918,47 @@ body.light-theme .icon-moon {
     aspect-ratio: 4/5;
     object-fit: cover;
 }
+
+/* Company Philosophy / Values card layout fixes */
+.values-section .value-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 320px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.values-section .value-card .val-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    background: rgba(var(--primary-rgb), 0.06);
+    color: var(--primary-color);
+}
+
+.values-section .value-card h3 {
+    margin: 0.75rem 0 0.5rem 0;
+    line-height: 1.15;
+}
+
+.values-section .value-card p {
+    color: var(--text-muted);
+    margin: 0;
+    padding-top: 0.25rem;
+}
+
+/* Ensure the grid children stretch equally in the 4-column layout */
+.grid.grid-4 {
+    align-items: stretch;
+}
+
 
 .stack-img-sub {
     position: absolute;
@@ -1466,9 +1532,10 @@ body.light-theme .badge-accent {
 
 .brand-tech-features {
     display: flex;
-    gap: 1rem;
+    gap: 0.85rem;
     flex-wrap: wrap;
     margin-top: 2rem;
+    align-items: center;
 }
 
 .tech-tag {
@@ -1492,6 +1559,28 @@ body.light-theme .tech-tag {
     width: 100%;
     aspect-ratio: 16/10;
     object-fit: cover;
+}
+
+.brand-details-card {
+    background: rgba(var(--primary-rgb), 0.06);
+    border: 1px solid rgba(var(--primary-rgb), 0.16);
+}
+
+.brand-details-card h3,
+.brand-details-card p,
+.brand-details-card .tech-tag {
+    color: #f8fafc;
+}
+
+body.light-theme .brand-details-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+body.light-theme .brand-details-card h3,
+body.light-theme .brand-details-card p,
+body.light-theme .brand-details-card .tech-tag {
+    color: #0f172a;
 }
 
 /* Reviews Testimonials Cards */
@@ -1524,6 +1613,15 @@ body.light-theme .tech-tag {
     align-items: center;
     justify-content: center;
     font-size: 1.1rem;
+    overflow: hidden;
+}
+
+.author-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
 }
 
 .author-car {
@@ -1637,6 +1735,86 @@ body.light-theme .tech-tag {
 
 .estimator-header {
     margin-bottom: 3.5rem;
+}
+
+.pricing-blog-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.pricing-blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.pricing-grid,
+.blog-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.pricing-card,
+.blog-card {
+    border-radius: 24px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+}
+
+body.light-theme .pricing-card,
+body.light-theme .blog-card {
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.pricing-card .price-tag {
+    font-family: var(--font-heading);
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin: 1rem 0;
+    color: var(--primary-color);
+}
+
+.pricing-card ul,
+.blog-card ul {
+    padding-left: 0;
+    list-style: none;
+    margin: 1rem 0;
+}
+
+.pricing-card li,
+.blog-card li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    color: var(--text-muted);
+}
+
+.pricing-card li i,
+.blog-card li i {
+    color: var(--primary-color);
+    font-size: 0.85rem;
+}
+
+.blog-card h4 {
+    margin-bottom: 0.75rem;
+}
+
+.blog-card p {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.blog-card .read-more {
+    color: var(--primary-color);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .calculator-grid {
@@ -1778,6 +1956,32 @@ body.light-theme .tech-tag {
     padding: 3rem 2.5rem;
     background: linear-gradient(to top, rgba(10, 15, 30, 0.95) 0%, transparent 100%);
 }
+/* Improved overlay for image captions and details (better contrast in light theme) */
+.overlay-details {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem 2.5rem;
+    background: linear-gradient(to top, rgba(10, 15, 30, 0.95) 0%, rgba(10,15,30,0.6) 50%, transparent 100%);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+
+/* Stronger fallbacks / overrides specifically for light theme */
+body.light-theme .overlay-details {
+    background: linear-gradient(to top, rgba(8, 12, 20, 0.95) 0%, rgba(8,12,20,0.7) 55%, rgba(8,12,20,0.25) 80%);
+    color: #ffffff;
+}
+
+.overlay-details h4,
+.overlay-details p {
+    color: inherit;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.55);
+}
+
+.overlay-details h4 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.overlay-details p { font-size: 0.95rem; margin: 0; }
 
 /* Team Section cards */
 .team-card {
@@ -1805,12 +2009,12 @@ body.light-theme .tech-tag {
 }
 
 .team-role {
-    font-size: 0.85rem;
-    font-weight: 700;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--primary-color);
     display: block;
     margin-bottom: 1rem;
-    text-transform: uppercase;
+    text-transform: none;
 }
 
 .team-card p {
@@ -2089,39 +2293,66 @@ body.light-theme .tech-tag {
 /* FAQ accordion cards */
 .faq-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-    gap: 2rem;
-    margin-top: 4rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
 }
 
 .faq-item {
     cursor: pointer;
-    padding: 2rem;
+    padding: 1.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: 24px;
+    transition: transform var(--transition-mid), box-shadow var(--transition-mid);
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
 }
 
 .faq-question {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1rem;
+    font-weight: 600;
 }
 
 .faq-question i {
     transition: transform var(--transition-mid);
     color: var(--primary-color);
-    font-size: 0.95rem;
+    font-size: 1rem;
+    min-width: 24px;
+}
+
+.faq-question {
+    cursor: pointer;
+}
+
+.faq-question:focus {
+    outline: 3px solid rgba(var(--primary-rgb), 0.12);
+    outline-offset: 6px;
 }
 
 .faq-answer {
     height: 0;
+    opacity: 0;
     overflow: hidden;
-    transition: height var(--transition-mid), margin-top var(--transition-mid);
+    transition: height var(--transition-mid), margin-top var(--transition-mid), opacity var(--transition-mid);
+    color: var(--text-muted);
 }
 
 .faq-item.open .faq-answer {
     height: auto;
+    opacity: 1;
     margin-top: 1.25rem;
+}
+
+.faq-item.open {
+    border-color: var(--primary-color);
 }
 
 .faq-item.open .faq-question i {
@@ -2130,18 +2361,28 @@ body.light-theme .tech-tag {
 
 /* Emergency Banner box */
 .emergency-box {
-    padding: 5rem 4rem;
+    padding: 4rem 3rem;
     border: 2px solid #ef4444;
-    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(220, 38, 38, 0.05) 100%);
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(220, 38, 38, 0.16) 100%);
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
 }
 
 .emergency-icon {
-    font-size: 4rem;
+    font-size: 3.5rem;
     color: #ef4444;
-    margin-bottom: 2rem;
+    margin-bottom: 0;
     animation: tiltWobble 2s infinite ease-in-out;
+}
+
+.emergency-box .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
 }
 
 @keyframes tiltWobble {
@@ -2298,8 +2539,8 @@ body.light-theme .tech-tag {
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-muted-alt);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    text-transform: none;
+    letter-spacing: 0.08em;
 }
 
 .active-zones {
@@ -2979,6 +3220,42 @@ body.light-theme .tech-tag {
     background: rgba(114, 9, 183, 0.12) !important;
     color: #d883ff !important;
     border-color: rgba(114, 9, 183, 0.25) !important;
+}
+
+body.light-theme .booking-cta-card {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .booking-cta-card h2,
+body.light-theme .booking-cta-card .b-feat,
+body.light-theme .booking-cta-card .form-success-message h3 {
+    color: #0f172a !important;
+}
+
+body.light-theme .booking-cta-card p,
+body.light-theme .booking-cta-card .form-success-message p,
+body.light-theme .booking-cta-card .form-group label {
+    color: #475569 !important;
+}
+
+body.light-theme .booking-cta-card .booking-form-wrapper {
+    background: rgba(248, 250, 252, 0.95) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body.light-theme .booking-cta-card .form-group input,
+body.light-theme .booking-cta-card .form-group select {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .booking-cta-card .badge-alt {
+    background: rgba(114, 9, 183, 0.08) !important;
+    color: #4f46e5 !important;
+    border-color: rgba(114, 9, 183, 0.16) !important;
 }
 
 /* ================= GENERAL INPUT FIELDS LIGHT-THEME STYLING FIXES ================= */
